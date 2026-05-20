@@ -1,0 +1,42 @@
+{
+  "source_ia": "target_ia.json",
+  "header_nav": {
+    "primary": [
+      {
+        "label": "Services",
+        "href": "/services",
+        "children": [
+          { "label": "Service One", "href": "/services/service-one" },
+          { "label": "Service Two", "href": "/services/service-two" }
+        ]
+      },
+      { "label": "About", "href": "/about" },
+      { "label": "Blog", "href": "/blog" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "utility": [{ "label": "Call", "href": "tel:+15555555555" }]
+  },
+  "footer_nav": {
+    "columns": [
+      {
+        "heading": "Services",
+        "links": [
+          { "label": "Service One", "href": "/services/service-one" },
+          { "label": "Service Two", "href": "/services/service-two" }
+        ]
+      },
+      {
+        "heading": "Company",
+        "links": [
+          { "label": "About", "href": "/about" },
+          { "label": "Contact", "href": "/contact" },
+          { "label": "Resources", "href": "/blog" }
+        ]
+      }
+    ],
+    "legal": [{ "label": "Privacy Policy", "href": "/privacy" }]
+  },
+  "mobile_strategy": "accordion",
+  "notes": "Replace this file per business. Must match the approved Target IA navigation."
+}
+

@@ -1,0 +1,159 @@
+---
+import { getTargetNavigation } from "../lib/targetNavigation";
+
+const nav = getTargetNavigation();
+---
+
+<footer class="site-footer">
+	<div class="container footer-inner">
+		<div class="footer-top">
+			<div class="footer-brand">
+				<div class="brand-row">
+					<span class="brand-mark" aria-hidden="true"></span>
+					<span class="brand-text">Brand</span>
+				</div>
+				<p class="footer-note">
+					This starter renders pages, nav, and internal links directly from <code>target_ia.json</code> and
+					<code>target_navigation.json</code>.
+				</p>
+			</div>
+
+			{nav.footer_nav?.columns?.length ? (
+				<div class="footer-cols">
+					{nav.footer_nav.columns.map((col) => (
+						<section class="footer-col">
+							<h2>{col.heading}</h2>
+							<ul>
+								{col.links.map((link) => (
+									<li>
+										<a href={link.href}>{link.label}</a>
+									</li>
+								))}
+							</ul>
+						</section>
+					))}
+				</div>
+			) : null}
+		</div>
+
+		<div class="footer-bottom">
+			{nav.footer_nav?.legal?.length ? (
+				<div class="legal">
+					{nav.footer_nav.legal.map((l) => (
+						<a href={l.href}>{l.label}</a>
+					))}
+				</div>
+			) : null}
+			<div class="copyright">© {new Date().getFullYear()} Brand</div>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		margin-top: 3rem;
+		padding: 2.25rem 0 2.75rem;
+		border-top: 1px solid var(--hairline);
+		background: color-mix(in oklab, var(--bg) 70%, transparent);
+	}
+
+	.footer-inner {
+		display: grid;
+		gap: 1.6rem;
+	}
+
+	.footer-top {
+		display: grid;
+		gap: 1.4rem;
+	}
+
+	.footer-brand {
+		max-width: 440px;
+	}
+
+	.brand-row {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-weight: 900;
+		letter-spacing: 0.02em;
+	}
+
+	.brand-mark {
+		width: 14px;
+		height: 14px;
+		border-radius: 5px;
+		background: var(--accent);
+		border: 1px solid color-mix(in oklab, var(--accent) 52%, var(--hairline));
+		transform: rotate(10deg);
+	}
+
+	.footer-note {
+		margin: 0.7rem 0 0;
+		color: var(--muted);
+	}
+
+	.footer-note code {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+		font-size: 0.92em;
+		color: var(--text);
+	}
+
+	.footer-cols {
+		display: grid;
+		gap: 1.2rem;
+	}
+
+	.footer-col h2 {
+		font-size: 0.95rem;
+		margin: 0 0 0.55rem;
+	}
+
+	.footer-col ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.footer-col a {
+		color: var(--muted);
+		text-decoration: none !important;
+	}
+
+	.footer-col a:hover {
+		color: var(--text);
+		text-decoration: underline;
+	}
+
+	.footer-bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--hairline);
+		color: var(--muted);
+	}
+
+	.legal {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+	}
+
+	.legal a {
+		color: var(--muted);
+	}
+
+	@media (min-width: 900px) {
+		.footer-top {
+			grid-template-columns: 1fr 1.3fr;
+			align-items: start;
+		}
+		.footer-cols {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

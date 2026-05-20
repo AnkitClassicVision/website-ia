@@ -1,0 +1,150 @@
+{
+  "topic": {
+    "name": "grow_process_v2",
+    "slug": "grow_process_v2",
+    "description": "Interview-driven v2 workflow to create a TOP 1% local business website + GBP strategy: interview → research → strategic plan → redesign/rebuild → private GitHub deploy → launch + iterate."
+  },
+  "concept_map": {
+    "path": "grow_process_v2_concept_map",
+    "export": "grow_process_v2_concept_map/knowledge/exports/latest.rivermap.json",
+    "status": "DONE",
+    "last_updated": "2026-01-31",
+    "summary": "Trunk: Why GROW v2 Works → Owner Truth + Guardrails → Evidence-Based Research → Strategy as Contract → Execution System → Measurement + Iteration"
+  },
+  "procedural_map": {
+    "path": ".",
+    "export": "knowledge/exports/latest.rivermap.json",
+    "status": "DONE",
+    "last_updated": "2026-02-03",
+    "summary": "Trunk: Phase 0 Interview + Guardrails (includes design taste) → Phase 1 Research (A–G) → Phase 2 Strategic Plan (includes Blog + exports Target IA) → Phase 3 Design + Rebuild (demo sprint if undecided; legacy nav + content export captured; Target IA + research mapping enforced) → Phase 4 GitHub Deploy + Migration (Astro default; includes blog migration) → Phase 5 Post-Launch Iterate",
+    "pending_changes": []
+  },
+  "alignment": {
+    "status": "DONE",
+    "notes": [
+      "Owner Truth + Guardrails ↔ Phase 0: Owner Interview + Guardrails",
+      "Evidence-Based Research ↔ Phase 1: Research (Modules A–G)",
+      "Strategy as Contract ↔ Phase 2: Strategic Plan (Approval Gate)",
+      "Execution System ↔ Phase 3: Design + Rebuild + Phase 4: Deploy + Migration",
+      "Measurement + Iteration ↔ Phase 5: Post-Launch Iterate",
+      "System Scope (Website + GBP) ↔ Website strategy + GBP strategy + post-launch operations"
+    ]
+  },
+  "flags": [],
+  "source_documents": {
+    "owner_interview": "BUSINESS_OWNER_INTERVIEW.md",
+    "research_framework": "ENHANCED_LOCAL_RESEARCH_FRAMEWORK.md",
+    "strategy_plan": "STRATEGIC_PLAN.md",
+    "design_process": "WEBSITE_DESIGN_PROCESS.md",
+    "repo_deploy_process": "WEBSITE_REBUILD_AND_GITHUB_DEPLOYMENT.md",
+    "master_flow": "MASTER_PROCESS_FLOW.md",
+    "navigation_prevention": "../../../NAVIGATION_OVERSIGHT_PREVENTION.md"
+  },
+  "changelog": [
+    {
+      "date": "2026-01-31",
+      "change": "Added Step 1.4 Navigation Architecture Extraction to prevent flat-nav oversight",
+      "files_updated": [
+        "WEBSITE_DESIGN_PROCESS.md",
+        "CONTROL_STATE.json"
+      ],
+      "source": "NAVIGATION_OVERSIGHT_PREVENTION.md"
+    },
+    {
+      "date": "2026-02-02",
+      "change": "Enforced Target IA across design/build with new deliverables, templates, validation script, and procedural map updates",
+      "files_updated": [
+        "STRATEGIC_PLAN.md",
+        "MASTER_PROCESS_FLOW.md",
+        "WEBSITE_DESIGN_PROCESS.md",
+        "WEBSITE_REBUILD_AND_GITHUB_DEPLOYMENT.md",
+        "README.md",
+        "templates/target_ia.template.json",
+        "templates/target_navigation.template.json",
+        "scripts/validate_ia.py",
+        "knowledge/patches/005_add_navigation_extraction.sql",
+        "knowledge/patches/006_add_target_ia_enforcement.sql",
+        "knowledge/exports/latest.rivermap.json",
+        "knowledge/exports/latest.rivermap.mmd",
+        "CONTROL_STATE.json"
+      ],
+      "source": "IA drift fix"
+    },
+    {
+      "date": "2026-02-02",
+      "change": "Added design taste calibration to owner interview and a 1-page demo sprint fallback for style selection",
+      "files_updated": [
+        "BUSINESS_OWNER_INTERVIEW.md",
+        "MASTER_PROCESS_FLOW.md",
+        "WEBSITE_DESIGN_PROCESS.md",
+        "templates/design_taste_capture.template.md",
+        "prompts/design_direction_sprint.md",
+        "knowledge/patches/007_add_design_taste_calibration.sql",
+        "knowledge/exports/latest.rivermap.json",
+        "knowledge/exports/latest.rivermap.mmd",
+        "CONTROL_STATE.json"
+      ],
+      "source": "Design direction demo sprint"
+    },
+    {
+      "date": "2026-02-02",
+      "change": "Standardized blog in IA/migration and added research-integration gates + Target IA validator",
+      "files_updated": [
+        "STRATEGIC_PLAN.md",
+        "WEBSITE_DESIGN_PROCESS.md",
+        "WEBSITE_REBUILD_AND_GITHUB_DEPLOYMENT.md",
+        "README.md",
+        "templates/target_ia.template.json",
+        "scripts/validate_target_ia.py",
+        "scripts/validate_ia.py",
+        "knowledge/patches/008_add_research_integration_gate.sql",
+        "knowledge/exports/latest.rivermap.json",
+        "knowledge/exports/latest.rivermap.mmd",
+        "CONTROL_STATE.json"
+      ],
+      "source": "Blog + research enforcement update"
+    },
+    {
+      "date": "2026-02-03",
+      "change": "Added explicit legacy content export/import step (API/folder/CMS export) for clean migration and blog preservation",
+      "files_updated": [
+        "WEBSITE_DESIGN_PROCESS.md",
+        "WEBSITE_REBUILD_AND_GITHUB_DEPLOYMENT.md",
+        "MASTER_PROCESS_FLOW.md",
+        "README.md",
+        "templates/content_migration_manifest.template.json",
+        "knowledge/patches/009_add_content_export_import_step.sql",
+        "knowledge/exports/latest.rivermap.json",
+        "knowledge/exports/latest.rivermap.mmd",
+        "CONTROL_STATE.json"
+      ],
+      "source": "Content export/import migration step"
+    },
+    {
+      "date": "2026-02-03",
+      "change": "Standardized Astro as the default build target",
+      "files_updated": [
+        "WEBSITE_DESIGN_PROCESS.md",
+        "WEBSITE_REBUILD_AND_GITHUB_DEPLOYMENT.md",
+        "README.md",
+        "CONTROL_STATE.json"
+      ],
+      "source": "Astro decision"
+    },
+    {
+      "date": "2026-02-03",
+      "change": "Added an IA-enforced Astro starter scaffold (routes + blog) and updated sitemap validation to support sitemap-index.xml output",
+      "files_updated": [
+        "README.md",
+        "WEBSITE_DESIGN_PROCESS.md",
+        "WEBSITE_REBUILD_AND_GITHUB_DEPLOYMENT.md",
+        "scripts/validate_ia.py",
+        "astro_starter/",
+        "astro_starter/package.json",
+        "astro_starter/scripts/validate_ia.py",
+        "astro_starter/src/pages/[...slug].astro"
+      ],
+      "source": "Astro starter + sitemap-index support"
+    }
+  ]
+}

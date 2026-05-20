@@ -1,0 +1,18 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { getRoutableTargetPages } from "../lib/targetIa";
+import { stripLeadingSlash } from "../lib/url";
+
+export function getStaticPaths() {
+	const pages = getRoutableTargetPages().filter((p) => p.slug !== "/" && p.slug !== "/blog");
+
+	return pages.map((page) => ({
+		params: { slug: stripLeadingSlash(page.slug) },
+		props: { page },
+	}));
+}
+
+const { page } = Astro.props;
+---
+
+<PageLayout page={page} />

@@ -1,0 +1,349 @@
+---
+import { getTargetNavigation } from "../lib/targetNavigation";
+
+const nav = getTargetNavigation();
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+	<div class="container header-inner">
+		<a class="brand" href="/">
+			<span class="brand-mark" aria-hidden="true"></span>
+			<span class="brand-text">Brand</span>
+		</a>
+
+		<nav class="nav-desktop" aria-label="Primary">
+			<ul class="nav-list">
+				{nav.header_nav.primary.map((item) => {
+					const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+					return (
+						<li>
+							{item.children?.length ? (
+								<details class:list={["nav-drop", isActive && "active"]}>
+									<summary>
+										<span>{item.label}</span>
+										<span class="chev" aria-hidden="true">▾</span>
+									</summary>
+									<div class="drop card">
+										<ul>
+											{item.children.map((child) => (
+												<li>
+													<a href={child.href}>{child.label}</a>
+												</li>
+											))}
+										</ul>
+									</div>
+								</details>
+							) : (
+								<a class:list={["nav-link", isActive && "active"]} href={item.href}>
+									{item.label}
+								</a>
+							)}
+						</li>
+					);
+				})}
+			</ul>
+		</nav>
+
+		<div class="header-actions">
+			{nav.header_nav.utility?.[0] ? (
+				<a class="button secondary desktop-only" href={nav.header_nav.utility[0].href}>
+					{nav.header_nav.utility[0].label}
+				</a>
+			) : null}
+
+			<button class="menu-btn" type="button" data-open-mobile>
+				Menu
+			</button>
+		</div>
+	</div>
+
+	<dialog class="mobile-dialog" id="mobile-nav">
+		<div class="mobile-card card">
+			<div class="mobile-top">
+				<div class="mobile-title">Menu</div>
+				<button class="menu-close" type="button" data-close-mobile aria-label="Close menu">
+					×
+				</button>
+			</div>
+
+			<nav aria-label="Mobile">
+				<ul class="mobile-list">
+					{nav.header_nav.primary.map((item) => (
+						<li>
+							{item.children?.length && nav.mobile_strategy === "accordion" ? (
+								<details>
+									<summary>
+										<span>{item.label}</span>
+										<span class="chev" aria-hidden="true">▾</span>
+									</summary>
+									<ul class="mobile-sub">
+										{item.children.map((child) => (
+											<li>
+												<a href={child.href}>{child.label}</a>
+											</li>
+										))}
+									</ul>
+								</details>
+							) : (
+								<a href={item.href}>{item.label}</a>
+							)}
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			{nav.header_nav.utility?.length ? (
+				<div class="mobile-utility">
+					{nav.header_nav.utility.map((item) => (
+						<a class="button" href={item.href}>
+							{item.label}
+						</a>
+					))}
+				</div>
+			) : null}
+		</div>
+	</dialog>
+
+	<script>
+		{String.raw`
+const dialog = document.getElementById('mobile-nav');
+const openBtn = document.querySelector('[data-open-mobile]');
+const closeBtn = document.querySelector('[data-close-mobile]');
+
+if (dialog && openBtn) {
+  openBtn.addEventListener('click', () => dialog.showModal());
+}
+
+if (dialog && closeBtn) {
+  closeBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+}
+`}
+	</script>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		backdrop-filter: blur(14px);
+		background: color-mix(in oklab, var(--bg) 78%, transparent);
+		border-bottom: 1px solid var(--hairline);
+	}
+
+	.header-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.85rem 0;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-weight: 900;
+		letter-spacing: 0.02em;
+	}
+
+	.brand-mark {
+		width: 14px;
+		height: 14px;
+		border-radius: 5px;
+		background: var(--accent);
+		border: 1px solid color-mix(in oklab, var(--accent) 52%, var(--hairline));
+		transform: rotate(10deg);
+		box-shadow: 0 12px 32px color-mix(in oklab, var(--accent) 22%, transparent);
+	}
+
+	.nav-desktop {
+		display: none;
+	}
+
+	.nav-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		gap: 0.7rem;
+		align-items: center;
+	}
+
+	.nav-link,
+	.nav-drop > summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.55rem 0.75rem;
+		border-radius: 999px;
+		border: 1px solid transparent;
+		color: var(--muted);
+		text-decoration: none !important;
+		cursor: pointer;
+	}
+
+	.nav-link.active,
+	.nav-drop.active > summary {
+		color: var(--text);
+		background: color-mix(in oklab, var(--surface) 80%, transparent);
+		border-color: var(--hairline);
+	}
+
+	.nav-drop {
+		position: relative;
+	}
+
+	summary {
+		list-style: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.drop {
+		position: absolute;
+		top: calc(100% + 0.5rem);
+		left: 0;
+		min-width: 240px;
+		padding: 0.65rem;
+	}
+
+	.drop ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.drop a {
+		display: block;
+		padding: 0.55rem 0.6rem;
+		border-radius: 12px;
+		color: var(--text);
+		text-decoration: none !important;
+	}
+
+	.drop a:hover {
+		background: color-mix(in oklab, var(--surface-2) 75%, transparent);
+	}
+
+	.header-actions {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+
+	.menu-btn {
+		border-radius: 999px;
+		border: 1px solid var(--hairline);
+		background: color-mix(in oklab, var(--surface) 75%, transparent);
+		color: var(--text);
+		padding: 0.65rem 0.85rem;
+		font-weight: 700;
+	}
+
+	.desktop-only {
+		display: none;
+	}
+
+	.mobile-dialog {
+		border: none;
+		padding: 0;
+		background: transparent;
+	}
+
+	.mobile-dialog::backdrop {
+		background: rgba(0, 0, 0, 0.55);
+		backdrop-filter: blur(6px);
+	}
+
+	.mobile-card {
+		width: min(520px, calc(100vw - 1.2rem));
+		margin: 0.6rem;
+		padding: 0.9rem;
+	}
+
+	.mobile-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--hairline);
+	}
+
+	.mobile-title {
+		font-weight: 900;
+	}
+
+	.menu-close {
+		border: 1px solid var(--hairline);
+		background: transparent;
+		color: var(--text);
+		width: 38px;
+		height: 38px;
+		border-radius: 999px;
+		font-size: 1.25rem;
+		line-height: 1;
+	}
+
+	.mobile-list,
+	.mobile-sub {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.mobile-list {
+		padding: 0.75rem 0;
+	}
+
+	.mobile-list a,
+	.mobile-list summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.75rem 0.6rem;
+		border-radius: 14px;
+		color: var(--text);
+		text-decoration: none !important;
+	}
+
+	.mobile-list a:hover,
+	.mobile-list summary:hover {
+		background: color-mix(in oklab, var(--surface-2) 75%, transparent);
+	}
+
+	.mobile-sub {
+		padding: 0.25rem 0.25rem 0.25rem 1rem;
+		border-left: 1px solid var(--hairline);
+		margin-left: 0.6rem;
+	}
+
+	.mobile-utility {
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--hairline);
+		display: grid;
+		gap: 0.6rem;
+	}
+
+	@media (min-width: 900px) {
+		.nav-desktop {
+			display: block;
+		}
+		.menu-btn {
+			display: none;
+		}
+		.desktop-only {
+			display: inline-flex;
+		}
+	}
+</style>

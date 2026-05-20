@@ -1,0 +1,193 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import type { TargetIaPage } from "../lib/targetIa";
+import { getTargetPageLabel } from "../lib/targetIa";
+
+interface Props {
+	page: TargetIaPage;
+}
+
+const { page } = Astro.props;
+const title = page.title?.trim() || page.h1;
+
+const voc = (page.voc_phrases ?? []).filter(Boolean);
+const proof = (page.proof_elements ?? []).filter(Boolean);
+const internal = (page.internal_links ?? []).filter(Boolean);
+---
+
+<BaseLayout title={title}>
+	<div class="container">
+		<section class="hero">
+			<div class="hero-card card">
+				<div class="hero-meta">
+					<span class="pill">{page.type.replaceAll("_", " ")}</span>
+					{page.primary_keyword ? <span class="meta">Primary keyword: {page.primary_keyword}</span> : null}
+				</div>
+				<h1>{page.h1}</h1>
+				<p class="sub">
+					This is a scaffold page generated from <code>target_ia.json</code>. Replace sections with real copy, proof,
+					and media.
+				</p>
+				<div class="cta-row">
+					<a class="button" href={page.primary_cta.href}>
+						{page.primary_cta.label}
+					</a>
+					<a class="button secondary" href="/blog">
+						Read resources
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<div class="grid cols-2">
+			{voc.length ? (
+				<section class="card panel">
+					<h2>Voice of customer</h2>
+					<ul>
+						{voc.map((v) => (
+							<li>“{v}”</li>
+						))}
+					</ul>
+				</section>
+			) : null}
+
+			{proof.length ? (
+				<section class="card panel">
+					<h2>Proof</h2>
+					<ul>
+						{proof.map((p) => (
+							<li>{p}</li>
+						))}
+					</ul>
+				</section>
+			) : null}
+		</div>
+
+		{internal.length ? (
+			<section class="card panel">
+				<h2>Related pages (internal links)</h2>
+				<p class="muted">
+					This section is generated from <code>internal_links</code> to enforce the internal linking plan.
+				</p>
+				<div class="links">
+					{internal.map((href) => (
+						<a class="link" href={href}>
+							<span>{getTargetPageLabel(href)}</span>
+							<span class="arrow" aria-hidden="true">
+								→
+							</span>
+						</a>
+					))}
+				</div>
+			</section>
+		) : null}
+	</div>
+</BaseLayout>
+
+<style>
+	.hero {
+		padding: 1.25rem 0 1.6rem;
+	}
+
+	.hero-card {
+		padding: 1.4rem 1.1rem;
+	}
+
+	.hero-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem 0.85rem;
+		align-items: center;
+		margin-bottom: 0.6rem;
+	}
+
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.3rem 0.55rem;
+		border-radius: 999px;
+		border: 1px solid var(--hairline);
+		background: color-mix(in oklab, var(--surface-2) 70%, transparent);
+		color: var(--muted);
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		font-size: 0.82rem;
+		text-transform: capitalize;
+	}
+
+	.meta {
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+
+	h1 {
+		font-size: clamp(2rem, 3.6vw, 3.1rem);
+		line-height: 1.12;
+		margin: 0.25rem 0 0.65rem;
+	}
+
+	.sub {
+		margin: 0;
+		color: var(--muted);
+		max-width: 62ch;
+	}
+
+	.sub code {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+		font-size: 0.95em;
+	}
+
+	.cta-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+		margin-top: 1.15rem;
+	}
+
+	.panel {
+		padding: 1rem 1.05rem;
+	}
+
+	.panel h2 {
+		margin: 0 0 0.6rem;
+		font-size: 1.1rem;
+	}
+
+	.panel ul {
+		margin: 0;
+		padding-left: 1.1rem;
+		color: var(--muted);
+	}
+
+	.muted {
+		margin: 0 0 0.7rem;
+		color: var(--muted);
+	}
+
+	.links {
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.8rem;
+		padding: 0.75rem 0.85rem;
+		border-radius: 16px;
+		border: 1px solid var(--hairline);
+		background: color-mix(in oklab, var(--surface) 84%, transparent);
+		text-decoration: none !important;
+	}
+
+	.link:hover {
+		background: color-mix(in oklab, var(--surface-2) 75%, transparent);
+	}
+
+	.arrow {
+		color: var(--muted);
+	}
+</style>
+

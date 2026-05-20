@@ -1,0 +1,693 @@
+{
+  "map": {
+    "id": "default",
+    "name": "GROW Process v2 - Procedural Flow",
+    "description": "Execution map for GROW Process v2: interview + guardrails, research (A–G), strategic plan, website rebuild, private GitHub deploy, migration, and post-launch iteration.",
+    "max_depth": 5,
+    "max_children": 4
+  },
+  "root": "node_root",
+  "nodes": [
+    {
+      "id": "node_phase0_assets_access",
+      "label": "Assets + Access Collection",
+      "short_def": "Collect logos/photos/content and access to website/CMS, GBP, GSC/GA4 where possible.",
+      "why_important": "High-quality assets and access reduce guesswork and enable measurement.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "assets,access,gbp,gsc,ga4"
+    },
+    {
+      "id": "node_phase3_content_export_import",
+      "label": "Content Export + Import Package",
+      "short_def": "Export legacy site content via CMS/API or folder export and normalize it for the new site (posts/pages/media) with a migration manifest.",
+      "why_important": "Migration fails when content is “scraped” instead of properly exported. A structured export preserves dates, authors, categories, and slugs — especially for blogs.",
+      "deep_dive": "Preferred: admin export (WordPress WXR XML + REST API for media, Webflow CSV export, headless CMS API export). Fallback: repo/folder export for Markdown/MDX. Output cms_export/ (raw), content/ (normalized MD/MDX/JSON), and content_migration_manifest.json mapping old URLs/CMS IDs to new slugs + redirect decisions. Preserve high-value blog slugs when possible; otherwise 301 map every post URL.",
+      "example": "Export all legacy blog posts, keep their slugs (/blog/my-post/), and map any changed URLs with 301 redirects using content_migration_manifest.json.",
+      "eli5": "Download the old content in a clean format so the new site can import it without losing details.",
+      "tags": "content,migration,blog,cms,export,import"
+    },
+    {
+      "id": "node_phase3_content_inventory",
+      "label": "Content Inventory",
+      "short_def": "Extract usable content blocks, business facts (NAP/hours/services), and images from the legacy site into content_inventory.json.",
+      "why_important": "Prevents content loss and ensures the new site starts from accurate facts before copy improvements.",
+      "deep_dive": "Crawl pages, extract headings/sections/CTAs, normalize NAP/hours/services, build an image library, and output content_inventory.json + image_library.json.",
+      "example": "Extract the services list, team bios, and phone/hours from the old site so the new site doesn’t ship with wrong facts.",
+      "eli5": "Pull the important words and facts from the old site so you can reuse and improve them.",
+      "tags": "content,inventory,extraction,nap,images"
+    },
+    {
+      "id": "node_phase0_guardrails",
+      "label": "Do/Don’t + Constraints",
+      "short_def": "Capture brand voice, compliance rules, offer boundaries, “must not do” requirements, and design taste calibration (love/hate references, adjectives, motion tolerance).",
+      "why_important": "Guardrails prevent copy/design mistakes, avoid generic aesthetics, and keep execution aligned to the owner.",
+      "deep_dive": "Ask for 3 sites they love + 3 they hate (any industry) and extract why (type, spacing, color, motion, vibe). Capture 5 adjectives that must describe the site and any hard “no” boundaries. If they cannot decide, run a Design Direction Sprint: produce 3 one-page demos and have the owner pick 1 direction before full build.",
+      "example": null,
+      "eli5": null,
+      "tags": "constraints,guardrails,do-dont"
+    },
+    {
+      "id": "node_phase3_extraction",
+      "label": "Extraction + Inventory",
+      "short_def": "Crawl old site, extract brand kit, content inventory, legacy navigation, and a structured content export/import package.",
+      "why_important": "Preserves brand trust and facts, captures legacy navigation for migration, and packages legacy content (especially blog posts) for clean import.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "design,extract,inventory"
+    },
+    {
+      "id": "node_phase2_gbp_strategy",
+      "label": "GBP Strategy",
+      "short_def": "Categories, services, posts cadence, Q&A plan, photos plan, and review engine.",
+      "why_important": "GBP is a core local ranking asset; strategy must be explicit and actionable.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "strategy,gbp,gmb,local"
+    },
+    {
+      "id": "node_root",
+      "label": "GROW Process v2",
+      "short_def": "Interview-driven local business workflow: research → plan → rebuild → deploy → iterate",
+      "why_important": "Prevents strategy drift, preserves SEO equity, and produces measurable TOP 1% website + GBP outcomes.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": "The main starting idea.",
+      "tags": "grow,v2,procedural,website,gbp"
+    },
+    {
+      "id": "node_phase3_ia_compliance_gate",
+      "label": "IA Compliance Gate",
+      "short_def": "Verify the built site matches target_ia.json + target_navigation.json (pages, nav, sitemap, and internal links).",
+      "why_important": "Prevents “IA created but ignored” failures by blocking launch until the site structure matches the approved contract.",
+      "deep_dive": "Check 100% coverage: every target IA slug exists, navigation matches target_navigation.json, and there are no orphan pages. Validate sitemap.xml against target_ia.json (scriptable). Confirm legacy pages are accounted for via the redirect/migration map.\\n\\nDynamic pages: allow extra sitemap URLs only under explicit collections prefixes (e.g., blog posts under /blog/). Everything else must match target_ia exactly.",
+      "example": "Run a sitemap diff: missing IA pages block launch; extra pages must be explicitly approved or removed.",
+      "eli5": "Make sure the site has exactly the pages you agreed to build.",
+      "tags": "ia,validation,gate,qa,sitemap,navigation"
+    },
+    {
+      "id": "node_phase0_inputs_gate",
+      "label": "Inputs Validation Gate",
+      "short_def": "Confirm required inputs (location, services, conversion goal, service area) are complete and accurate.",
+      "why_important": "Bad inputs create bad research and bad strategy; validate before you invest time.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "inputs,validation,gate"
+    },
+    {
+      "id": "node_phase5_iterate",
+      "label": "Iterate Website + GBP",
+      "short_def": "Expand content, refine conversion elements, and maintain GBP posts/Q&A.",
+      "why_important": "Iteration is how the system compounds beyond “launch.”",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "iterate,content,gbp"
+    },
+    {
+      "id": "node_phase3_launch_approval_gate",
+      "label": "Launch Approval Gate",
+      "short_def": "All TOP 1% QA checks pass before launch (performance, accessibility, conversion, SEO, mobile, navigation, stakeholder sign-off).",
+      "why_important": "Forces verification before shipping so the site doesn’t launch slow, broken, or mismeasured.",
+      "deep_dive": "Run Lighthouse/CWV checks, WCAG validation, form/call tests, schema validation, sitemap/robots review, navigation checks, redirect readiness, and get stakeholder sign-off.",
+      "example": "Failing Lighthouse or broken forms blocks launch until fixed.",
+      "eli5": "Don’t launch until the site is fast, accessible, and everything works.",
+      "tags": "qa,launch,gate,performance,accessibility,seo,conversion"
+    },
+    {
+      "id": "node_phase4_launch_checks",
+      "label": "Launch Checklist",
+      "short_def": "Robots/sitemap, tracking, GSC, GBP website link updates, and smoke tests.",
+      "why_important": "Launch mistakes cause indexing problems and broken measurement.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "launch,tracking,gsc,gbp"
+    },
+    {
+      "id": "node_phase3_legacy_navigation_extraction",
+      "label": "Legacy Navigation Extraction",
+      "short_def": "Capture the legacy site navigation hierarchy (dropdowns, footer columns, mobile pattern) into navigation_inventory.json.",
+      "why_important": "Prevents missing important legacy pages during migration and ensures redirects/internal link updates don’t overlook hidden submenu URLs.",
+      "deep_dive": "Extract header primary nav items, dropdown children, utility links, footer columns, and mobile navigation pattern. Cross-check against crawl_manifest.json and sitemap.xml. Output navigation_inventory.json with coverage validation.",
+      "example": "A site had dropdown service pages that weren’t visible in a flat menu; capturing legacy nav prevented missing redirects for those pages.",
+      "eli5": "Write down every menu link (including dropdowns) so you don’t forget any old pages when moving to the new site.",
+      "tags": "navigation,legacy,migration,dropdown,footer,mobile"
+    },
+    {
+      "id": "node_phase4_redirects",
+      "label": "Migration Map + Redirects",
+      "short_def": "Old→new URL map, 301 redirects, and internal link updates.",
+      "why_important": "Preserves SEO equity from legacy URLs and prevents traffic loss.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "migration,redirects,301"
+    },
+    {
+      "id": "node_phase1_ab",
+      "label": "Modules A–B: Competitors + VoC",
+      "short_def": "Identify who wins and extract verbatim customer language.",
+      "why_important": "Market reality + customer language drives positioning and conversion.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "research,competitors,voc"
+    },
+    {
+      "id": "node_phase1_cd",
+      "label": "Modules C–D: SEO Audit + Content Strategy",
+      "short_def": "Baseline technical/local SEO and build the page map + briefs.",
+      "why_important": "Architecture and technical baselines protect rankings and drive scalable content.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "research,audit,content"
+    },
+    {
+      "id": "node_phase1_efg",
+      "label": "Modules E–G: Citations + Reviews + Monitoring",
+      "short_def": "Entity authority, reputation engine, and measurement framework.",
+      "why_important": "GBP + entity + measurement are core local ranking and proof systems.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "research,citations,reviews,monitoring"
+    },
+    {
+      "id": "node_phase5_monitor",
+      "label": "Monitor Signals",
+      "short_def": "Track rankings, GBP actions, conversions, and site performance.",
+      "why_important": "Signals decide what to improve next and prove ROI.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "monitoring,signals,kpi"
+    },
+    {
+      "id": "node_phase3_nav_validation_gate",
+      "label": "Navigation Validation Gate",
+      "short_def": "Verify navigation completeness (dropdowns, mobile, footer) to prevent missing critical paths and broken user journeys.",
+      "why_important": "Catches navigation mismatches before launch, reducing 404s and dead-end pages.",
+      "deep_dive": "Validate header/footer/mobile navigation renders as intended, dropdowns work, click depth is reasonable, and key pages are reachable via nav or internal links.",
+      "example": "If Services dropdown doesn’t show child pages, the gate fails and launch is blocked.",
+      "eli5": "Does the menu actually show all the links people need, including dropdown ones?",
+      "tags": "navigation,validation,gate,qa"
+    },
+    {
+      "id": "node_phase0_interview",
+      "label": "Phase 0: Owner Interview + Guardrails",
+      "short_def": "Capture goals, constraints, do/don’t, assets, access, and operational reality.",
+      "why_important": "If constraints aren’t captured early, research/design will drift and the build will be wrong.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "phase,interview,guardrails"
+    },
+    {
+      "id": "node_phase1_research",
+      "label": "Phase 1: Research (A–G)",
+      "short_def": "Run enhanced local research: competitors, VoC, SEO, content, citations, reviews, monitoring.",
+      "why_important": "Research is the evidence base for copy, architecture, GBP actions, and prioritization.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "phase,research,local-seo"
+    },
+    {
+      "id": "node_phase2_strategy_plan",
+      "label": "Phase 2: Strategic Plan (Approval Gate)",
+      "short_def": "Turn research into approved decisions: what to do, what not to do, and what to build first.",
+      "why_important": "Building without an approved plan causes rework and misalignment with the owner.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "phase,strategy,approval"
+    },
+    {
+      "id": "node_phase3_design_build",
+      "label": "Phase 3: Design + Rebuild",
+      "short_def": "Design system + templates + content population to TOP 1% standards.",
+      "why_important": "Execution quality (speed, UX, trust) determines conversion and rankings.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "phase,design,build"
+    },
+    {
+      "id": "node_phase4_deploy_migrate",
+      "label": "Phase 4: GitHub Deploy + Migration",
+      "short_def": "Private repo, deployment pipeline, URL mapping, redirects, sitemap, tracking.",
+      "why_important": "Shipping correctly preserves SEO equity and prevents accidental indexing mistakes.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "phase,deploy,github,migration"
+    },
+    {
+      "id": "node_phase5_post_launch",
+      "label": "Phase 5: Post-Launch Iterate",
+      "short_def": "Monitor KPIs, run the GBP/reviews engine, and iterate based on real signals.",
+      "why_important": "TOP 1% results compound via iteration; launch is the beginning, not the end.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "phase,iterate,monitoring"
+    },
+    {
+      "id": "node_phase4_private_repo",
+      "label": "Private GitHub Repo",
+      "short_def": "Create a private repo and push the new site with reproducible build instructions.",
+      "why_important": "Version control enables safe iteration, reviews, rollbacks, and clean deployments.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "github,repo,private,deploy"
+    },
+    {
+      "id": "node_phase3_qa",
+      "label": "QA (TOP 1% Gates)",
+      "short_def": "Performance, accessibility, SEO/schema, conversion flow, IA compliance, research integration, and launch approval checks.",
+      "why_important": "QA gates prevent shipping a slow or broken site that won’t rank or convert.",
+      "deep_dive": "QA is launch-blocking: validate IA compliance (target_ia + target_navigation), navigation behavior, research integration on core pages, performance/CWV, accessibility, forms/calls, schema, redirects, and stakeholder sign-off.",
+      "example": null,
+      "eli5": null,
+      "tags": "qa,performance,accessibility,seo"
+    },
+    {
+      "id": "node_reference_documents",
+      "label": "Reference: Source Documents",
+      "short_def": "Primary docs used across phases (interview, research, plan, design, deploy).",
+      "why_important": "Keeps execution grounded in the source process documents and reduces drift.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "reference,docs"
+    },
+    {
+      "id": "node_phase5_reputation_entity",
+      "label": "Reputation + Entity Growth",
+      "short_def": "Run the review engine and citation plan; keep NAP consistent.",
+      "why_important": "Local rankings depend on prominence and entity consistency.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "reviews,citations,entity"
+    },
+    {
+      "id": "node_phase3_research_integration_gate",
+      "label": "Research Integration Gate",
+      "short_def": "Verify the first shipped pages implement the research mapping (keywords, VoC, briefs, internal linking, proof elements).",
+      "why_important": "Prevents “research done but ignored” failures by blocking launch until core pages reflect the strategy and evidence.",
+      "deep_dive": "For core pages (home + core services + locations): confirm primary keyword + intent, H1/section outline from brief, at least one VoC phrase incorporated, proof elements featured (reviews/credentials/outcomes), and internal links implemented per the internal linking map. This is a launch-blocking gate.",
+      "example": "A homepage shipped without VoC language or proof elements; this gate forces those to be added before launch.",
+      "eli5": "Make sure the pages actually use what we learned in research.",
+      "tags": "research,gate,voc,keywords,briefs,internal-links,qa"
+    },
+    {
+      "id": "node_phase2_roadmap_kpis",
+      "label": "Roadmap + KPIs",
+      "short_def": "30/60/90 plan, owners, risks, and measurable targets.",
+      "why_important": "A plan without owners and metrics is not executable.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "strategy,roadmap,kpi"
+    },
+    {
+      "id": "node_phase3_style_build",
+      "label": "Style Selection + Build",
+      "short_def": "Select style direction, generate tokens/templates, and build pages from the approved Target IA.",
+      "why_important": "Style choice is where most “AI template” sites happen. A clear, opinionated direction (plus a demo sprint when needed) prevents generic output and improves perceived quality.",
+      "deep_dive": "If stakeholder is unsure, generate 3 distinct one-page homepage demos (A/B/C) using brand kit + target_ia.json + target_navigation.json. Each demo must include nav, hero, one services section, one proof section, one conversion section, and footer, plus 1–2 signature nuances (typography moment, texture system, motion choreography). Stakeholder picks 1 direction, then generate tokens/components/templates consistently.",
+      "example": null,
+      "eli5": null,
+      "tags": "design,style,build"
+    },
+    {
+      "id": "node_phase3_target_ia_spec",
+      "label": "Target IA Spec + Navigation Spec",
+      "short_def": "Export the approved page map + briefs to target_ia.json and target_navigation.json (the build contract).",
+      "why_important": "Prevents strategy drift: templates, routes, navigation, redirects, and sitemap must match the approved IA.",
+      "deep_dive": "Convert the Website Blueprint/Page Map into a machine-readable target_ia.json (IDs + slugs + H1 + primary CTA + internal links). Derive target_navigation.json for header/footer/mobile navigation. Any IA change requires updating both files plus the redirect map.\\n\\nBlog convention: include /blog (index) as a page and allow posts via collections[].slug_prefix (e.g., /blog/) so sitemap validation stays strict without listing every post slug.",
+      "example": "If the old site has 30 pages but the approved IA has 12, we build the 12 and map/redirect the rest — we do not copy the old nav as the new site structure.",
+      "eli5": "Make a final list of pages and their URLs, then build exactly that.",
+      "tags": "ia,information-architecture,contract,blueprint,navigation,urls"
+    },
+    {
+      "id": "node_phase2_website_strategy",
+      "label": "Website Strategy",
+      "short_def": "Page map, positioning, offers, CTAs, and conversion flows aligned to research (export to target_ia.json + target_navigation.json).",
+      "why_important": "This is the blueprint for what gets built and how it converts.",
+      "deep_dive": null,
+      "example": null,
+      "eli5": null,
+      "tags": "strategy,website,conversion"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_root__phase0",
+      "from": "node_root",
+      "to": "node_phase0_interview",
+      "type": "precedes",
+      "is_trunk": true,
+      "order": null,
+      "depth_hint": 1,
+      "notes": "Start by interviewing the owner and capturing guardrails to prevent downstream drift."
+    },
+    {
+      "id": "edge_phase0__phase1",
+      "from": "node_phase0_interview",
+      "to": "node_phase1_research",
+      "type": "precedes",
+      "is_trunk": true,
+      "order": null,
+      "depth_hint": 1,
+      "notes": "Validated inputs and guardrails focus research on what matters and what is allowed."
+    },
+    {
+      "id": "edge_phase1__phase2",
+      "from": "node_phase1_research",
+      "to": "node_phase2_strategy_plan",
+      "type": "precedes",
+      "is_trunk": true,
+      "order": null,
+      "depth_hint": 1,
+      "notes": "Research outputs become decisions and a prioritized plan."
+    },
+    {
+      "id": "edge_phase2__phase3",
+      "from": "node_phase2_strategy_plan",
+      "to": "node_phase3_design_build",
+      "type": "precedes",
+      "is_trunk": true,
+      "order": null,
+      "depth_hint": 1,
+      "notes": "Build only after the strategy plan is approved."
+    },
+    {
+      "id": "edge_phase3__phase4",
+      "from": "node_phase3_design_build",
+      "to": "node_phase4_deploy_migrate",
+      "type": "precedes",
+      "is_trunk": true,
+      "order": null,
+      "depth_hint": 1,
+      "notes": "Deployment/migration turns the build into a live, measurable system."
+    },
+    {
+      "id": "edge_phase4__phase5",
+      "from": "node_phase4_deploy_migrate",
+      "to": "node_phase5_post_launch",
+      "type": "precedes",
+      "is_trunk": true,
+      "order": null,
+      "depth_hint": 1,
+      "notes": "Post-launch iteration uses real signals to improve rankings and conversions."
+    },
+    {
+      "id": "edge_root__refs",
+      "from": "node_root",
+      "to": "node_reference_documents",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 1,
+      "depth_hint": 1,
+      "notes": "Source docs: BUSINESS_OWNER_INTERVIEW.md, ENHANCED_LOCAL_RESEARCH_FRAMEWORK.md, STRATEGIC_PLAN.md, WEBSITE_DESIGN_PROCESS.md, WEBSITE_REBUILD_AND_GITHUB_DEPLOYMENT.md, MASTER_PROCESS_FLOW.md"
+    },
+    {
+      "id": "edge_phase0__inputs",
+      "from": "node_phase0_interview",
+      "to": "node_phase0_inputs_gate",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 1,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase1__ab",
+      "from": "node_phase1_research",
+      "to": "node_phase1_ab",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 1,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase2__website",
+      "from": "node_phase2_strategy_plan",
+      "to": "node_phase2_website_strategy",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 1,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase3__extract",
+      "from": "node_phase3_design_build",
+      "to": "node_phase3_extraction",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 1,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase4__repo",
+      "from": "node_phase4_deploy_migrate",
+      "to": "node_phase4_private_repo",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 1,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase5__monitor",
+      "from": "node_phase5_post_launch",
+      "to": "node_phase5_monitor",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 1,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase3_extraction__content_inventory",
+      "from": "node_phase3_extraction",
+      "to": "node_phase3_content_inventory",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 1,
+      "depth_hint": 4,
+      "notes": "Step 1.3: Build content_inventory.json + image_library.json from the legacy site."
+    },
+    {
+      "id": "edge_phase3_qa__nav_validation",
+      "from": "node_phase3_qa",
+      "to": "node_phase3_nav_validation_gate",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 1,
+      "depth_hint": 4,
+      "notes": "Navigation validation is a launch-blocking QA gate."
+    },
+    {
+      "id": "edge_phase0__guardrails",
+      "from": "node_phase0_interview",
+      "to": "node_phase0_guardrails",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 2,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase1__cd",
+      "from": "node_phase1_research",
+      "to": "node_phase1_cd",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 2,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase2__gbp",
+      "from": "node_phase2_strategy_plan",
+      "to": "node_phase2_gbp_strategy",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 2,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase3__build",
+      "from": "node_phase3_design_build",
+      "to": "node_phase3_style_build",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 2,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase4__redirects",
+      "from": "node_phase4_deploy_migrate",
+      "to": "node_phase4_redirects",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 2,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase5__reputation",
+      "from": "node_phase5_post_launch",
+      "to": "node_phase5_reputation_entity",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 2,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase3_extraction__legacy_nav",
+      "from": "node_phase3_extraction",
+      "to": "node_phase3_legacy_navigation_extraction",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 2,
+      "depth_hint": 4,
+      "notes": "Step 1.4: Extract legacy navigation into navigation_inventory.json (migration input)."
+    },
+    {
+      "id": "edge_phase3_qa__launch_approval",
+      "from": "node_phase3_qa",
+      "to": "node_phase3_launch_approval_gate",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 2,
+      "depth_hint": 4,
+      "notes": "Represents the full TOP 1% launch approval checklist."
+    },
+    {
+      "id": "edge_phase0__assets",
+      "from": "node_phase0_interview",
+      "to": "node_phase0_assets_access",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 3,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase1__efg",
+      "from": "node_phase1_research",
+      "to": "node_phase1_efg",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 3,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase2__kpis",
+      "from": "node_phase2_strategy_plan",
+      "to": "node_phase2_roadmap_kpis",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 3,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase3__qa",
+      "from": "node_phase3_design_build",
+      "to": "node_phase3_qa",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 3,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase4__launch",
+      "from": "node_phase4_deploy_migrate",
+      "to": "node_phase4_launch_checks",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 3,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase5__iterate",
+      "from": "node_phase5_post_launch",
+      "to": "node_phase5_iterate",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 3,
+      "depth_hint": 2,
+      "notes": null
+    },
+    {
+      "id": "edge_phase3_extraction__target_ia",
+      "from": "node_phase3_extraction",
+      "to": "node_phase3_target_ia_spec",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 3,
+      "depth_hint": 4,
+      "notes": "Step 1.5: Create target_ia.json + target_navigation.json as the single source of truth for build."
+    },
+    {
+      "id": "edge_phase3_qa__ia_compliance",
+      "from": "node_phase3_qa",
+      "to": "node_phase3_ia_compliance_gate",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 3,
+      "depth_hint": 4,
+      "notes": "IA compliance is a launch-blocking QA gate."
+    },
+    {
+      "id": "edge_phase3_qa__research_integration",
+      "from": "node_phase3_qa",
+      "to": "node_phase3_research_integration_gate",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 4,
+      "depth_hint": 4,
+      "notes": "Launch-blocking: verifies research mapping is implemented on core pages."
+    },
+    {
+      "id": "edge_phase3_extraction__content_export_import",
+      "from": "node_phase3_extraction",
+      "to": "node_phase3_content_export_import",
+      "type": "part_of",
+      "is_trunk": false,
+      "order": 4,
+      "depth_hint": 4,
+      "notes": "Step 1.6: Export legacy content via API/folder and create an importable content package + migration manifest."
+    }
+  ],
+  "rules": {
+    "max_children_per_node": 4,
+    "recommended_children_per_node": [
+      2,
+      3
+    ],
+    "no_single_child_rule": true,
+    "max_depth": 5
+  }
+}

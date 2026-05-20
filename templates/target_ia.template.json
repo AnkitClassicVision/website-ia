@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "target_ia.template.json",
+  "title": "Target Information Architecture (IA) Spec",
+  "description": "Single source of truth for what pages exist, their slugs, and the minimum requirements per page. This is the contract that design, build, redirects, and sitemap must follow.",
+  "type": "object",
+  "required": ["version", "pages"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Schema version for this IA spec"
+    },
+    "site": {
+      "type": "object",
+      "description": "Optional metadata about the site",
+      "properties": {
+        "name": { "type": "string" },
+        "primary_domain": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "description": "Optional pointers to the documents that produced this IA",
+      "properties": {
+        "strategic_plan": { "type": "string" },
+        "website_blueprint": { "type": "string" }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "slug", "type", "h1", "primary_cta"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable identifier used to reference this page across design/build/QA"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^/.*",
+            "description": "URL path, starting with '/'. Use '/' for homepage."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "home",
+              "service",
+              "service_detail",
+              "location",
+              "about",
+              "team",
+              "contact",
+              "faq",
+              "reviews",
+              "blog",
+              "post",
+              "legal",
+              "utility",
+              "other"
+            ],
+            "description": "Page type/category (used to select templates and schema)"
+          },
+          "parent_id": {
+            "type": ["string", "null"],
+            "description": "Parent page id (used for hierarchy/breadcrumbs)"
+          },
+          "nav_label": {
+            "type": "string",
+            "description": "Label used in navigation (if applicable)"
+          },
+          "title": {
+            "type": "string",
+            "description": "SEO title tag (optional at IA stage, but recommended)"
+          },
+          "h1": {
+            "type": "string",
+            "description": "Required H1 for the page"
+          },
+          "primary_keyword": {
+            "type": "string",
+            "description": "Primary SEO keyword/intent for the page"
+          },
+          "intent": {
+            "type": "string",
+            "enum": ["transactional", "informational", "navigational"],
+            "description": "Search intent for the primary keyword (recommended for core pages)"
+          },
+          "voc_phrases": {
+            "type": "array",
+            "description": "Voice-of-customer phrases to incorporate on this page (recommended for core pages)",
+            "items": { "type": "string" }
+          },
+          "proof_elements": {
+            "type": "array",
+            "description": "Proof elements to include (e.g., reviews, credentials, awards, outcomes)",
+            "items": { "type": "string" }
+          },
+          "primary_cta": {
+            "type": "object",
+            "required": ["label", "href"],
+            "properties": {
+              "label": { "type": "string" },
+              "href": { "type": "string" }
+            }
+          },
+          "internal_links": {
+            "type": "array",
+            "description": "Minimum internal links this page must include (slugs)",
+            "items": { "type": "string" }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["required", "optional", "future"],
+            "default": "required",
+            "description": "Whether this page must ship now vs later"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Anything important about intent, compliance, or content requirements"
+          }
+        }
+      }
+    },
+    "collections": {
+      "type": "array",
+      "description": "Optional dynamic content collections (e.g., blog posts) that should be allowed in sitemap without enumerating every URL.",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "slug_prefix"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable identifier for this collection (e.g., blog_posts)"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["blog_posts", "docs", "locations", "other"],
+            "description": "Collection type (used for conventions/taxonomy)"
+          },
+          "slug_prefix": {
+            "type": "string",
+            "pattern": "^/.*",
+            "description": "All pages under this path prefix are allowed (e.g., /blog/ allows /blog/my-post)."
+          },
+          "allow_extra_in_sitemap": {
+            "type": "boolean",
+            "default": true,
+            "description": "If true, sitemap URLs under slug_prefix will not be treated as \"extra\" even if not listed in pages[]."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Optional notes about taxonomy, migration, or editorial rules"
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "version": 1,
+      "site": {
+        "name": "Classic Vision Care",
+        "primary_domain": "classicvisioncare.com"
+      },
+      "source": {
+        "strategic_plan": "STRATEGIC_PLAN.md",
+        "website_blueprint": "DELIVERABLE_5_WEBSITE_BLUEPRINT.md"
+      },
+      "pages": [
+        {
+          "id": "home",
+          "slug": "/",
+          "type": "home",
+          "h1": "Classic Vision Care",
+          "primary_cta": { "label": "Book an Appointment", "href": "/contact" },
+          "internal_links": ["/eye-exams", "/contact"],
+          "status": "required"
+        },
+        {
+          "id": "blog",
+          "slug": "/blog",
+          "type": "blog",
+          "h1": "Resources",
+          "primary_cta": { "label": "Book an Appointment", "href": "/contact" },
+          "status": "optional"
+        },
+        {
+          "id": "eye-exams",
+          "slug": "/eye-exams",
+          "type": "service_detail",
+          "parent_id": "services",
+          "nav_label": "Eye Exams",
+          "h1": "Comprehensive Eye Exams",
+          "primary_keyword": "eye exam austin tx",
+          "intent": "transactional",
+          "voc_phrases": ["They really take time to explain everything"],
+          "proof_elements": ["4.9 stars from 127 reviews", "Family-owned 25 years"],
+          "primary_cta": { "label": "Schedule Your Exam", "href": "/contact" },
+          "internal_links": ["/contact", "/insurance"],
+          "status": "required"
+        }
+      ],
+      "collections": [
+        {
+          "id": "blog_posts",
+          "type": "blog_posts",
+          "slug_prefix": "/blog/",
+          "allow_extra_in_sitemap": true,
+          "notes": "Blog posts are allowed without listing each post slug in pages[]."
+        }
+      ]
+    }
+  ]
+}

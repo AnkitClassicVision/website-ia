@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "navigation_inventory.template.json",
+  "title": "Navigation Inventory",
+  "description": "Complete navigation hierarchy extracted from source site to prevent flat-nav oversight in new templates",
+  "type": "object",
+  "required": ["header_nav", "footer_nav", "mobile_strategy", "source_manifest_pages", "nav_coverage_percent", "validation"],
+  "properties": {
+    "header_nav": {
+      "type": "object",
+      "description": "All header navigation elements",
+      "required": ["primary"],
+      "properties": {
+        "primary": {
+          "type": "array",
+          "description": "Primary navigation items (main menu)",
+          "items": {
+            "type": "object",
+            "required": ["label", "href"],
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Display text for the nav item"
+              },
+              "href": {
+                "type": "string",
+                "description": "URL path for the nav item"
+              },
+              "children": {
+                "type": "array",
+                "description": "Dropdown/submenu items",
+                "items": {
+                  "type": "object",
+                  "required": ["label", "href"],
+                  "properties": {
+                    "label": { "type": "string" },
+                    "href": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "utility": {
+          "type": "array",
+          "description": "Utility navigation (login, portal, language, etc.)",
+          "items": {
+            "type": "object",
+            "required": ["label", "href"],
+            "properties": {
+              "label": { "type": "string" },
+              "href": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "footer_nav": {
+      "type": "object",
+      "description": "Footer navigation structure",
+      "properties": {
+        "columns": {
+          "type": "array",
+          "description": "Footer link columns",
+          "items": {
+            "type": "object",
+            "required": ["heading", "links"],
+            "properties": {
+              "heading": {
+                "type": "string",
+                "description": "Column heading"
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["label", "href"],
+                  "properties": {
+                    "label": { "type": "string" },
+                    "href": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "legal": {
+          "type": "array",
+          "description": "Legal/utility links (privacy, terms, etc.)",
+          "items": {
+            "type": "object",
+            "required": ["label", "href"],
+            "properties": {
+              "label": { "type": "string" },
+              "href": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "mobile_strategy": {
+      "type": "string",
+      "enum": ["accordion", "hamburger", "tab", "drawer", "off-canvas"],
+      "description": "Mobile navigation pattern used on source site"
+    },
+    "source_manifest_pages": {
+      "type": "integer",
+      "description": "Total number of pages in crawl_manifest.json"
+    },
+    "nav_coverage_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Percentage of manifest pages accessible via navigation"
+    },
+    "validation": {
+      "type": "object",
+      "description": "Validation checks for navigation completeness",
+      "required": ["all_main_sections_present", "dropdown_children_match_manifest", "mobile_includes_all_sections", "max_click_depth"],
+      "properties": {
+        "all_main_sections_present": {
+          "type": "boolean",
+          "description": "All top-level sections from manifest are in header nav"
+        },
+        "dropdown_children_match_manifest": {
+          "type": "boolean",
+          "description": "Dropdown children match the page hierarchy in manifest"
+        },
+        "mobile_includes_all_sections": {
+          "type": "boolean",
+          "description": "Mobile navigation includes all sections"
+        },
+        "max_click_depth": {
+          "type": "integer",
+          "description": "Maximum clicks to reach any important page (should be <=3)"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "header_nav": {
+        "primary": [
+          {
+            "label": "Services",
+            "href": "/services",
+            "children": [
+              {"label": "Eye Exams", "href": "/services/eye-exams"},
+              {"label": "Contact Lenses", "href": "/services/contact-lenses"},
+              {"label": "Pediatric Care", "href": "/services/pediatric"}
+            ]
+          },
+          {
+            "label": "About",
+            "href": "/about",
+            "children": [
+              {"label": "Our Team", "href": "/about/team"},
+              {"label": "Our Story", "href": "/about/story"}
+            ]
+          },
+          {"label": "Contact", "href": "/contact"}
+        ],
+        "utility": [
+          {"label": "Patient Portal", "href": "/portal"}
+        ]
+      },
+      "footer_nav": {
+        "columns": [
+          {
+            "heading": "Services",
+            "links": [
+              {"label": "Eye Exams", "href": "/services/eye-exams"},
+              {"label": "Glasses", "href": "/services/glasses"}
+            ]
+          },
+          {
+            "heading": "About",
+            "links": [
+              {"label": "Our Team", "href": "/about/team"},
+              {"label": "Careers", "href": "/careers"}
+            ]
+          }
+        ],
+        "legal": [
+          {"label": "Privacy Policy", "href": "/privacy"},
+          {"label": "Terms of Service", "href": "/terms"}
+        ]
+      },
+      "mobile_strategy": "accordion",
+      "source_manifest_pages": 45,
+      "nav_coverage_percent": 95,
+      "validation": {
+        "all_main_sections_present": true,
+        "dropdown_children_match_manifest": true,
+        "mobile_includes_all_sections": true,
+        "max_click_depth": 2
+      }
+    }
+  ]
+}

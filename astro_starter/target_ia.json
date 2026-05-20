@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Example Business",
+    "primary_domain": "example.com",
+    "notes": "Replace this file per business. This is the build contract for pages, slugs, research mapping, and internal links."
+  },
+  "source": {
+    "strategic_plan": "STRATEGIC_PLAN.md",
+    "website_blueprint": "DELIVERABLE_5_WEBSITE_BLUEPRINT.md"
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "/",
+      "type": "home",
+      "h1": "Example Business",
+      "primary_keyword": "example service near me",
+      "intent": "transactional",
+      "voc_phrases": ["They made it easy from start to finish."],
+      "proof_elements": ["4.9 stars from 127 reviews", "Locally owned and operated"],
+      "primary_cta": { "label": "Book Now", "href": "/contact" },
+      "internal_links": ["/services", "/contact", "/blog"],
+      "status": "required"
+    },
+    {
+      "id": "services",
+      "slug": "/services",
+      "type": "service",
+      "h1": "Services",
+      "primary_keyword": "example services",
+      "intent": "navigational",
+      "voc_phrases": ["Clear options and no pressure."],
+      "proof_elements": ["Trusted by 1,000+ customers"],
+      "primary_cta": { "label": "Get a Quote", "href": "/contact" },
+      "internal_links": ["/services/service-one", "/services/service-two", "/contact"],
+      "status": "required"
+    },
+    {
+      "id": "service-one",
+      "slug": "/services/service-one",
+      "type": "service_detail",
+      "parent_id": "services",
+      "nav_label": "Service One",
+      "h1": "Service One",
+      "primary_keyword": "service one near me",
+      "intent": "transactional",
+      "voc_phrases": ["Fast, friendly, and thorough."],
+      "proof_elements": ["Same-week availability", "Transparent pricing"],
+      "primary_cta": { "label": "Schedule Service One", "href": "/contact" },
+      "internal_links": ["/services", "/contact", "/blog"],
+      "status": "required"
+    },
+    {
+      "id": "service-two",
+      "slug": "/services/service-two",
+      "type": "service_detail",
+      "parent_id": "services",
+      "nav_label": "Service Two",
+      "h1": "Service Two",
+      "primary_keyword": "service two near me",
+      "intent": "transactional",
+      "voc_phrases": ["They explained everything clearly."],
+      "proof_elements": ["Warranty-backed work", "Licensed and insured"],
+      "primary_cta": { "label": "Schedule Service Two", "href": "/contact" },
+      "internal_links": ["/services", "/contact", "/blog"],
+      "status": "required"
+    },
+    {
+      "id": "about",
+      "slug": "/about",
+      "type": "about",
+      "h1": "About",
+      "primary_cta": { "label": "Contact Us", "href": "/contact" },
+      "internal_links": ["/services", "/contact", "/blog"],
+      "status": "required"
+    },
+    {
+      "id": "contact",
+      "slug": "/contact",
+      "type": "contact",
+      "h1": "Contact",
+      "primary_cta": { "label": "Call Now", "href": "tel:+15555555555" },
+      "internal_links": ["/services", "/about", "/blog"],
+      "status": "required"
+    },
+    {
+      "id": "blog",
+      "slug": "/blog",
+      "type": "blog",
+      "h1": "Resources",
+      "primary_cta": { "label": "Book Now", "href": "/contact" },
+      "internal_links": ["/services", "/contact", "/about"],
+      "status": "required"
+    },
+    {
+      "id": "privacy",
+      "slug": "/privacy",
+      "type": "legal",
+      "h1": "Privacy Policy",
+      "primary_cta": { "label": "Contact Us", "href": "/contact" },
+      "internal_links": ["/", "/contact", "/blog"],
+      "status": "required"
+    },
+    {
+      "id": "location-city",
+      "slug": "/locations/example-city",
+      "type": "location",
+      "h1": "Example City",
+      "primary_keyword": "example service example city",
+      "intent": "transactional",
+      "voc_phrases": ["They showed up on time and did great work."],
+      "proof_elements": ["Serving Example City since 2010"],
+      "primary_cta": { "label": "Book in Example City", "href": "/contact" },
+      "internal_links": ["/services", "/contact", "/blog"],
+      "status": "required"
+    }
+  ],
+  "collections": [
+    {
+      "id": "blog_posts",
+      "type": "blog_posts",
+      "slug_prefix": "/blog/",
+      "allow_extra_in_sitemap": true,
+      "notes": "Blog posts are allowed without listing each post slug in pages[]."
+    }
+  ]
+}
+

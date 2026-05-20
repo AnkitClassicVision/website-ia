@@ -1,0 +1,12 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { getTargetPageBySlug } from "../lib/targetIa";
+
+const page = getTargetPageBySlug("/");
+if (!page) {
+	throw new Error("target_ia.json must include the homepage with slug '/'.");
+}
+---
+
+<PageLayout page={page} />
+

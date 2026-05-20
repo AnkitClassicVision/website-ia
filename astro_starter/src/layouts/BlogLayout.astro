@@ -1,0 +1,87 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+	title: string;
+	description?: string;
+	pubDate?: Date;
+	updatedDate?: Date;
+}
+
+const { title, description, pubDate, updatedDate } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+	<div class="container">
+		<article class="post card">
+			<header class="post-head">
+				<a class="back" href="/blog">← Back to blog</a>
+				<h1>{title}</h1>
+				{description ? <p class="desc">{description}</p> : null}
+				{pubDate ? (
+					<p class="meta">
+						<time datetime={pubDate.toISOString()}>{pubDate.toLocaleDateString()}</time>
+						{updatedDate ? (
+							<span>
+								{" "}
+								· Updated <time datetime={updatedDate.toISOString()}>{updatedDate.toLocaleDateString()}</time>
+							</span>
+						) : null}
+					</p>
+				) : null}
+			</header>
+			<div class="content">
+				<slot />
+			</div>
+		</article>
+	</div>
+</BaseLayout>
+
+<style>
+	.post {
+		padding: 1.15rem 1.1rem;
+	}
+
+	.back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		color: var(--muted);
+		text-decoration: none !important;
+	}
+
+	.post-head {
+		padding-bottom: 0.9rem;
+		border-bottom: 1px solid var(--hairline);
+	}
+
+	h1 {
+		margin: 0.55rem 0 0.5rem;
+		line-height: 1.15;
+		font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+	}
+
+	.desc {
+		margin: 0 0 0.6rem;
+		color: var(--muted);
+		max-width: 68ch;
+	}
+
+	.meta {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	.content :global(p) {
+		max-width: 72ch;
+	}
+
+	.content :global(a) {
+		color: color-mix(in oklab, var(--accent) 80%, var(--text));
+	}
+
+	.content :global(h2) {
+		margin-top: 1.8rem;
+	}
+</style>

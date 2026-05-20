@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content_migration_manifest.template.json",
+  "title": "Content Migration Manifest",
+  "description": "Maps legacy content (pages/posts/media) to the new site's Target IA slugs. Used to drive redirects, imports, and QA coverage.",
+  "type": "object",
+  "required": ["version", "items"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "source": {
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string", "description": "e.g., WordPress, Webflow, Squarespace, custom" },
+        "export_method": { "type": "string", "description": "e.g., WXR XML, REST API, CSV, repo folder" },
+        "export_date": { "type": "string", "description": "ISO date (YYYY-MM-DD)" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "old_url", "new_url", "decision", "redirect"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["page", "post", "media", "category", "tag", "other"]
+          },
+          "source_id": {
+            "type": "string",
+            "description": "Optional CMS identifier (post ID, page ID, etc.)"
+          },
+          "title": { "type": "string" },
+          "old_url": { "type": "string", "description": "Legacy URL (absolute or path)" },
+          "new_url": { "type": "string", "description": "New URL (absolute or path). For removed items, use empty string." },
+          "decision": {
+            "type": "string",
+            "enum": ["keep", "rewrite", "remove", "merge", "split"]
+          },
+          "redirect": {
+            "type": "string",
+            "enum": ["301", "410", "none"],
+            "description": "Redirect behavior for the old URL"
+          },
+          "canonical_url": {
+            "type": "string",
+            "description": "Optional canonical URL if different from new_url"
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "version": 1,
+      "source": {
+        "platform": "WordPress",
+        "export_method": "WXR XML + REST API",
+        "export_date": "2026-02-02"
+      },
+      "items": [
+        {
+          "type": "post",
+          "source_id": "wp:1234",
+          "title": "How Often Should You Get an Eye Exam?",
+          "old_url": "https://example.com/blog/how-often-eye-exam/",
+          "new_url": "/blog/how-often-eye-exam/",
+          "decision": "keep",
+          "redirect": "301",
+          "notes": "Preserve slug due to backlinks; update internal links to /eye-exams."
+        },
+        {
+          "type": "page",
+          "old_url": "https://example.com/services",
+          "new_url": "/services",
+          "decision": "rewrite",
+          "redirect": "301"
+        },
+        {
+          "type": "page",
+          "old_url": "https://example.com/old-promo",
+          "new_url": "",
+          "decision": "remove",
+          "redirect": "410",
+          "notes": "Thin promo page; no traffic/backlinks."
+        }
+      ]
+    }
+  ]
+}
+

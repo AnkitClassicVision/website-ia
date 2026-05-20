@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "target_navigation.template.json",
+  "title": "Target Navigation Spec",
+  "description": "Canonical header/footer/mobile navigation to implement. Derived from target_ia.json and approved by the stakeholder.",
+  "type": "object",
+  "required": ["header_nav", "footer_nav", "mobile_strategy"],
+  "properties": {
+    "source_ia": {
+      "type": "string",
+      "description": "Path or identifier for the IA spec this navigation was derived from (e.g., target_ia.json)"
+    },
+    "header_nav": {
+      "type": "object",
+      "description": "All header navigation elements",
+      "required": ["primary"],
+      "properties": {
+        "primary": {
+          "type": "array",
+          "description": "Primary navigation items (main menu)",
+          "items": {
+            "type": "object",
+            "required": ["label", "href"],
+            "properties": {
+              "label": { "type": "string" },
+              "href": { "type": "string" },
+              "children": {
+                "type": "array",
+                "description": "Dropdown/submenu items",
+                "items": {
+                  "type": "object",
+                  "required": ["label", "href"],
+                  "properties": {
+                    "label": { "type": "string" },
+                    "href": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "utility": {
+          "type": "array",
+          "description": "Utility navigation (portal, login, language, etc.)",
+          "items": {
+            "type": "object",
+            "required": ["label", "href"],
+            "properties": {
+              "label": { "type": "string" },
+              "href": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "footer_nav": {
+      "type": "object",
+      "description": "Footer navigation structure",
+      "properties": {
+        "columns": {
+          "type": "array",
+          "description": "Footer link columns",
+          "items": {
+            "type": "object",
+            "required": ["heading", "links"],
+            "properties": {
+              "heading": { "type": "string" },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["label", "href"],
+                  "properties": {
+                    "label": { "type": "string" },
+                    "href": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "legal": {
+          "type": "array",
+          "description": "Legal/utility links (privacy, terms, etc.)",
+          "items": {
+            "type": "object",
+            "required": ["label", "href"],
+            "properties": {
+              "label": { "type": "string" },
+              "href": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "mobile_strategy": {
+      "type": "string",
+      "enum": ["accordion", "hamburger", "tab", "drawer", "off-canvas"],
+      "description": "Mobile navigation pattern to implement"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes about exceptions, labels, or constraints"
+    }
+  },
+  "examples": [
+    {
+      "source_ia": "target_ia.json",
+      "header_nav": {
+        "primary": [
+          {
+            "label": "Services",
+            "href": "/services",
+            "children": [
+              { "label": "Eye Exams", "href": "/eye-exams" },
+              { "label": "Contact Lenses", "href": "/contact-lenses" }
+            ]
+          },
+          { "label": "About", "href": "/about" },
+          { "label": "Contact", "href": "/contact" }
+        ],
+        "utility": [
+          { "label": "Patient Portal", "href": "/portal" }
+        ]
+      },
+      "footer_nav": {
+        "columns": [
+          {
+            "heading": "Services",
+            "links": [
+              { "label": "Eye Exams", "href": "/eye-exams" },
+              { "label": "Glasses", "href": "/glasses" }
+            ]
+          },
+          {
+            "heading": "Company",
+            "links": [
+              { "label": "About", "href": "/about" },
+              { "label": "Reviews", "href": "/reviews" }
+            ]
+          }
+        ],
+        "legal": [
+          { "label": "Privacy Policy", "href": "/privacy" },
+          { "label": "Terms", "href": "/terms" }
+        ]
+      },
+      "mobile_strategy": "accordion"
+    }
+  ]
+}
+

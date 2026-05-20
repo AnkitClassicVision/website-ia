@@ -1,0 +1,48 @@
+flowchart LR
+  node_brand_preservation["Brand Preservation"]
+  node_constraints_guardrails["Constraints + Do/Don’t"]
+  node_customer_language["Customer Language (VoC)"]
+  node_entity_authority["Entity Authority"]
+  node_evidence_research["Evidence-Based Research"]
+  node_execution_system["Execution System"]
+  node_gbp_operations["GBP Operations"]
+  node_inputs_validation["Inputs Validation"]
+  node_iteration_loop["Iteration Loop"]
+  node_kpi_dashboard["KPIs + Instrumentation"]
+  node_market_intelligence["Market Intelligence"]
+  node_measure_iterate["Measurement + Iteration"]
+  node_operational_reality["Operational Reality"]
+  node_owner_truth["Owner Truth + Guardrails"]
+  node_prioritization_roadmap["Prioritization + Roadmap"]
+  node_private_repo_deploy["Private Repo Deployment"]
+  node_risk_control["Risk Control"]
+  node_seo_equity_preservation["SEO Equity Preservation"]
+  node_strategy_contract["Strategy as Contract"]
+  node_system_scope["System Scope (Website + GBP)"]
+  node_top1_outcomes["TOP 1% Outcomes"]
+  node_website_gbp_alignment["Website ↔ GBP Alignment"]
+  node_root["Why GROW v2 Works"]
+  node_root -- "precedes" --> node_owner_truth
+  node_owner_truth -- "precedes" --> node_evidence_research
+  node_evidence_research -- "precedes" --> node_strategy_contract
+  node_strategy_contract -- "precedes" --> node_execution_system
+  node_execution_system -- "precedes" --> node_measure_iterate
+  node_root -- "part_of" --> node_top1_outcomes
+  node_owner_truth -- "part_of" --> node_inputs_validation
+  node_evidence_research -- "part_of" --> node_customer_language
+  node_strategy_contract -- "part_of" --> node_prioritization_roadmap
+  node_execution_system -- "part_of" --> node_brand_preservation
+  node_measure_iterate -- "part_of" --> node_kpi_dashboard
+  node_root -- "part_of" --> node_system_scope
+  node_owner_truth -- "part_of" --> node_constraints_guardrails
+  node_evidence_research -- "part_of" --> node_market_intelligence
+  node_strategy_contract -- "part_of" --> node_website_gbp_alignment
+  node_execution_system -- "part_of" --> node_seo_equity_preservation
+  node_measure_iterate -- "part_of" --> node_iteration_loop
+  node_owner_truth -- "part_of" --> node_operational_reality
+  node_evidence_research -- "part_of" --> node_entity_authority
+  node_strategy_contract -- "part_of" --> node_risk_control
+  node_execution_system -- "part_of" --> node_private_repo_deploy
+  node_measure_iterate -- "part_of" --> node_gbp_operations
+  classDef trunk stroke-width:3px;
+  class node_evidence_research,node_execution_system,node_measure_iterate,node_owner_truth,node_root,node_strategy_contract trunk;

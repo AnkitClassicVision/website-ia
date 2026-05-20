@@ -1,0 +1,70 @@
+flowchart LR
+  node_phase0_assets_access["Assets + Access Collection"]
+  node_phase3_content_export_import["Content Export + Import Package"]
+  node_phase3_content_inventory["Content Inventory"]
+  node_phase0_guardrails["Do/Don’t + Constraints"]
+  node_phase3_extraction["Extraction + Inventory"]
+  node_phase2_gbp_strategy["GBP Strategy"]
+  node_root["GROW Process v2"]
+  node_phase3_ia_compliance_gate["IA Compliance Gate"]
+  node_phase0_inputs_gate["Inputs Validation Gate"]
+  node_phase5_iterate["Iterate Website + GBP"]
+  node_phase3_launch_approval_gate["Launch Approval Gate"]
+  node_phase4_launch_checks["Launch Checklist"]
+  node_phase3_legacy_navigation_extraction["Legacy Navigation Extraction"]
+  node_phase4_redirects["Migration Map + Redirects"]
+  node_phase1_ab["Modules A–B: Competitors + VoC"]
+  node_phase1_cd["Modules C–D: SEO Audit + Content Strategy"]
+  node_phase1_efg["Modules E–G: Citations + Reviews + Monitoring"]
+  node_phase5_monitor["Monitor Signals"]
+  node_phase3_nav_validation_gate["Navigation Validation Gate"]
+  node_phase0_interview["Phase 0: Owner Interview + Guardrails"]
+  node_phase1_research["Phase 1: Research (A–G)"]
+  node_phase2_strategy_plan["Phase 2: Strategic Plan (Approval Gate)"]
+  node_phase3_design_build["Phase 3: Design + Rebuild"]
+  node_phase4_deploy_migrate["Phase 4: GitHub Deploy + Migration"]
+  node_phase5_post_launch["Phase 5: Post-Launch Iterate"]
+  node_phase4_private_repo["Private GitHub Repo"]
+  node_phase3_qa["QA (TOP 1% Gates)"]
+  node_reference_documents["Reference: Source Documents"]
+  node_phase5_reputation_entity["Reputation + Entity Growth"]
+  node_phase3_research_integration_gate["Research Integration Gate"]
+  node_phase2_roadmap_kpis["Roadmap + KPIs"]
+  node_phase3_style_build["Style Selection + Build"]
+  node_phase3_target_ia_spec["Target IA Spec + Navigation Spec"]
+  node_phase2_website_strategy["Website Strategy"]
+  node_root -- "precedes" --> node_phase0_interview
+  node_phase0_interview -- "precedes" --> node_phase1_research
+  node_phase1_research -- "precedes" --> node_phase2_strategy_plan
+  node_phase2_strategy_plan -- "precedes" --> node_phase3_design_build
+  node_phase3_design_build -- "precedes" --> node_phase4_deploy_migrate
+  node_phase4_deploy_migrate -- "precedes" --> node_phase5_post_launch
+  node_root -- "part_of" --> node_reference_documents
+  node_phase0_interview -- "part_of" --> node_phase0_inputs_gate
+  node_phase1_research -- "part_of" --> node_phase1_ab
+  node_phase2_strategy_plan -- "part_of" --> node_phase2_website_strategy
+  node_phase3_design_build -- "part_of" --> node_phase3_extraction
+  node_phase4_deploy_migrate -- "part_of" --> node_phase4_private_repo
+  node_phase5_post_launch -- "part_of" --> node_phase5_monitor
+  node_phase3_extraction -- "part_of" --> node_phase3_content_inventory
+  node_phase3_qa -- "part_of" --> node_phase3_nav_validation_gate
+  node_phase0_interview -- "part_of" --> node_phase0_guardrails
+  node_phase1_research -- "part_of" --> node_phase1_cd
+  node_phase2_strategy_plan -- "part_of" --> node_phase2_gbp_strategy
+  node_phase3_design_build -- "part_of" --> node_phase3_style_build
+  node_phase4_deploy_migrate -- "part_of" --> node_phase4_redirects
+  node_phase5_post_launch -- "part_of" --> node_phase5_reputation_entity
+  node_phase3_extraction -- "part_of" --> node_phase3_legacy_navigation_extraction
+  node_phase3_qa -- "part_of" --> node_phase3_launch_approval_gate
+  node_phase0_interview -- "part_of" --> node_phase0_assets_access
+  node_phase1_research -- "part_of" --> node_phase1_efg
+  node_phase2_strategy_plan -- "part_of" --> node_phase2_roadmap_kpis
+  node_phase3_design_build -- "part_of" --> node_phase3_qa
+  node_phase4_deploy_migrate -- "part_of" --> node_phase4_launch_checks
+  node_phase5_post_launch -- "part_of" --> node_phase5_iterate
+  node_phase3_extraction -- "part_of" --> node_phase3_target_ia_spec
+  node_phase3_qa -- "part_of" --> node_phase3_ia_compliance_gate
+  node_phase3_qa -- "part_of" --> node_phase3_research_integration_gate
+  node_phase3_extraction -- "part_of" --> node_phase3_content_export_import
+  classDef trunk stroke-width:3px;
+  class node_phase0_interview,node_phase1_research,node_phase2_strategy_plan,node_phase3_design_build,node_phase4_deploy_migrate,node_phase5_post_launch,node_root trunk;

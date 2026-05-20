@@ -1,0 +1,18 @@
+{
+  "name": "knowledge-repo-concepts-grow-process-v2-astro-starter",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "validate:target-ia": "python scripts/validate_target_ia.py --ia target_ia.json --require-blog --require-core-research --check-cannibalization",
+    "validate:sitemap": "python scripts/validate_ia.py --ia target_ia.json --sitemap dist/sitemap-index.xml",
+    "validate": "npm run validate:target-ia && npm run build && npm run validate:sitemap"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "astro": "^5.17.1"
+  }
+}
